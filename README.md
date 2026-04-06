@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Platty Invoice Generator
+
+A lightweight web application for generating professional PDF invoices with Platty's brand identity.
+
+## Features
+
+- **Invoice Form**: Fill in invoice details, receiver, and payer information
+- **Live Preview**: Real-time HTML preview of the invoice as you type
+- **PDF Generation**: Download professional PDF invoices with one click
+- **Multi-Currency**: Support for USD, AUD, and BRL with locale-aware formatting
+- **Auto-Save**: Form data persists in localStorage across sessions
+- **Pre-filled Sender**: Platty's info comes pre-filled as the default receiver
+
+## Tech Stack
+
+| Layer          | Technology                          |
+| -------------- | ----------------------------------- |
+| Framework      | Next.js 16 (App Router)             |
+| Language       | TypeScript                          |
+| Styling        | Tailwind CSS v4                     |
+| PDF Generation | @react-pdf/renderer (client-side)   |
+| Font           | Inter (Google Fonts)                |
+| Testing        | Vitest + React Testing Library      |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- npm
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Testing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Run tests once
+npm test
 
-## Learn More
+# Run tests in watch mode
+npm run test:watch
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Production Build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+src/
+├── app/
+│   ├── layout.tsx              # Root layout (Inter font, dark theme)
+│   ├── page.tsx                # Main page with header + form
+│   └── globals.css             # Tailwind + brand CSS variables
+├── components/
+│   ├── invoice-form.tsx        # Main form component (client-side)
+│   ├── invoice-preview.tsx     # Live HTML preview
+│   └── pdf/
+│       ├── invoice-pdf.tsx     # PDF document (@react-pdf/renderer)
+│       └── generate-pdf-button.tsx  # Download trigger button
+├── lib/
+│   ├── types.ts                # TypeScript interfaces
+│   ├── constants.ts            # Brand colors, currencies, defaults
+│   └── utils.ts                # Formatting & generation utilities
+└── __tests__/
+    ├── setup.ts                # Vitest setup (jest-dom matchers)
+    ├── utils.test.ts           # Unit tests for utility functions
+    └── invoice-preview.test.tsx # Component tests for preview
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Architecture
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The project follows a clean separation of concerns:
+
+- **Domain Layer** (`lib/types.ts`): Pure TypeScript interfaces defining the invoice data model
+- **Application Layer** (`lib/utils.ts`, `lib/constants.ts`): Business logic (currency formatting, invoice number generation) and configuration
+- **Presentation Layer** (`components/`): React components for form, preview, and PDF output
+- **Infrastructure** (`pdf/`): PDF generation using @react-pdf/renderer, isolated from the UI
+
+### Design Principles
+
+- **Single Responsibility**: Each module has one clear purpose
+- **Open/Closed**: Currency configs and brand constants are extensible without modifying core logic
+- **Dependency Inversion**: Components depend on types/interfaces, not concrete implementations
+- **No unnecessary abstractions**: Simple is better than clever
+
+## Brand Identity
+
+| Token           | Value     | Usage                    |
+| --------------- | --------- | ------------------------ |
+| Accent          | `#6C63FF` | Headers, labels, buttons |
+| Background      | `#0A0A0F` | Page background          |
+| Card Background | `#12121A` | Form sections            |
+| Border          | `#2A2A3E` | Input borders, dividers  |
+| Text Primary    | `#FFFFFF` | Headings, values         |
+| Text Secondary  | `#A0A0B8` | Labels, descriptions     |
+
+## License
+
+Private - Platty Tech
