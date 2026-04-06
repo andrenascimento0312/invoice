@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:platty.tech)",
+      "Bash(npm -v)",
+      "Bash(npx --version)",
+      "Bash(npx create-next-app:*)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --app --src-dir --use-npm --yes)"
+    ]
+  }
+}
